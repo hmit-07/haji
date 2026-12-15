@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cricket Experts by HMIT</title>
+<meta name="claude:search" content="Cricket Experts by HMIT is a free PSL fantasy cricket game. Choose a favourite team, pick 11 players within a 20 crore budget, set a captain and an impact player, view your XI on a ground, check leaderboards and trade banter with rival fans. Yellow and lime green, Dream11 style.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fffbe3;--card:#fff;--ln:#e9e2a8;--lime:#84cc16;--dk:#3f6212;--tx:#22300a;--m:#76805a;--y:#fde68a;--r:#dc2626;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 130px}h2,h3{margin:0}.m{color:var(--m);font-size:13px}
+.brand{background:linear-gradient(135deg,#fde047,#facc15 60%,#fbbf24);border-radius:26px;padding:20px;text-align:center;box-shadow:0 10px 26px #facc1566;border:3px solid #fff;margin-bottom:10px}
+.ball{width:64px;height:64px;border-radius:50%;background:#84cc16;display:grid;place-items:center;font-size:32px;margin:0 auto 6px;border:4px solid #fff;box-shadow:0 3px 8px #0003}
+.bn{font-size:34px;line-height:1;font-weight:900;color:#3f2a00;letter-spacing:1px}
+.by{display:inline-block;background:#65a30d;color:#fff;font-weight:800;padding:7px 18px;border-radius:30px;margin-top:10px;box-shadow:0 3px 0 #3f6212}
+.hero{background:linear-gradient(135deg,#d9f99d 0%,#84cc16 60%,#facc15 140%);color:#18230a;border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 10px 26px #84cc1655}
+.pool{background:#fff;border-radius:14px;padding:10px 14px;margin-top:10px;display:flex;justify-content:space-between;font-weight:800;color:var(--dk)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:14px;margin:10px 0;box-shadow:0 4px 16px #7c6a0016}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{background:var(--lime);color:#18230a;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px;width:100%;cursor:pointer}.btn.s{background:var(--y);color:var(--tx)}.btn:disabled{opacity:.4}
+input,select{width:100%;background:#fff;border:1px solid var(--ln);color:var(--tx);border-radius:12px;padding:13px;font-size:16px;margin:6px 0}
+.err{color:var(--r);font-size:13px;min-height:18px}.tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;background:var(--y);color:#713f12}.tag.d{background:#e5e7eb;color:#374151}
+.vs{display:flex;align-items:center;justify-content:space-around;margin:8px 0;text-align:center}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;text-shadow:0 1px 2px #0006;border:2px solid #fff;box-shadow:0 1px 4px #0003;flex:none}
+.lg{width:54px;height:60px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;border-radius:14px 14px 50% 50%/14px 14px 45% 45%;border:3px solid #fff;box-shadow:0 3px 8px #0003;margin:0 auto;text-shadow:0 1px 2px #0006;flex:none}
+.lg.sm{width:22px;height:25px;font-size:8px;border-width:2px;margin:0;display:inline-grid;vertical-align:middle}
+.tabs{display:flex;gap:8px;margin:8px 0}.tabs button{flex:1;padding:10px;border-radius:12px;border:2px solid var(--ln);background:#fff;font-weight:800;cursor:pointer;color:var(--tx)}.tabs .on{border-color:#facc15;background:#fde047}
+.pl{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;margin:4px 0;background:#fff;border:1px solid var(--ln);cursor:pointer}.pl.on{background:#ecfccb;border-color:var(--lime)}.pl.cap{background:#fef08a;border-color:#facc15}.pl.imp{background:#d9f99d;border-color:var(--lime)}
+.rl{font-size:10px;font-weight:800;background:var(--y);padding:2px 6px;border-radius:6px;color:#713f12}.pr{font-weight:800;color:var(--dk);min-width:52px;text-align:right}
+.bar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}.pb{height:8px;background:var(--ln);border-radius:8px;overflow:hidden}.pb i{display:block;height:100%;background:var(--lime)}
+.fx{position:fixed;left:0;right:0;bottom:60px;padding:8px 14px;max-width:520px;margin:auto;background:linear-gradient(transparent,var(--bg) 35%)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ln);display:flex;justify-content:center;padding-top:4px;padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav div{display:flex;width:100%;max-width:520px}nav button{flex:1;background:none;border:0;color:var(--m);padding:8px 0;font-weight:800;font-size:10px;cursor:pointer}nav b{display:block;font-size:20px}nav .on{color:#3f6212;background:#fef08a;border-radius:12px}
+.gd{background:repeating-linear-gradient(#4d9a1c 0 38px,#5aab26 38px 76px);border-radius:24px;border:4px solid #fff;padding:16px 6px;box-shadow:0 2px 8px #0003;position:relative}
+.gd:before{content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border:2px solid #fff6;border-radius:50%}
+.gr{display:flex;justify-content:space-around;margin:12px 0;position:relative}.gr>div{text-align:center;width:23%;font-size:11px;color:#fff;font-weight:700}.gr .av{margin:0 auto 2px;position:relative}
+.gl{text-align:center;color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;opacity:.85}
+.cb{position:absolute;top:-6px;right:-10px;border-radius:12px;min-width:20px;height:20px;padding:0 4px;font-size:10px;display:grid;place-items:center}.cb.c{background:#facc15;color:#000}.cb.i{background:#84cc16;color:#fff}
+.cv{min-width:34px;height:32px;border-radius:16px;border:1px solid var(--ln);background:#fff;font-weight:800;cursor:pointer;font-size:11px;padding:0 8px}.cv.a{background:#facc15;color:#000;border-color:#facc15}.cv.b{background:var(--lime);color:#fff;border-color:var(--lime)}
+.me{border:2px solid var(--lime);background:#f7fee7}.chip{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;background:#fee2e2;color:#991b1b;margin:2px 3px 2px 0}.chip.ok{background:#ecfccb;color:#3f6212}
+ol.rules{padding-left:20px;margin:8px 0}ol.rules li{margin:4px 0}.g8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;text-align:center}.fv{cursor:pointer;font-size:11px;padding:6px 2px;border-radius:12px;border:2px solid transparent}.fv.on{border-color:#facc15;background:#fef9c3}
+.bd{display:flex;align-items:center;gap:6px;border-radius:10px;padding:5px 8px;font-size:12px;font-weight:800;color:#3f2a00}.rx{border:1px solid var(--ln);background:#fff;border-radius:20px;padding:5px 10px;margin-right:6px;cursor:pointer;font-size:13px}.rx.on{background:#fde047;border-color:#facc15}
+</style></head><body><div id="app"></div><nav><div id="nav"></div></nav>
+<script>
+const TM={HK:['Hyderabad Kingsmen','#e11d48'],IU:['Islamabad United','#dc2626'],KK:['Karachi Kings','#2563eb'],LQ:['Lahore Qalandars','#16a34a'],PZ:['Peshawar Zalmi','#ca8a04'],QG:['Quetta Gladiators','#7c3aed'],RP:['Rawalpindi Pindiz','#0891b2'],MS:['Multan Sultans','#059669']};
+// W=wicketkeeper T=batter A=all-rounder B=bowler ; value in lakh (400 = 4 Cr marquee, one per team)
+const D={
+HK:'Saim Ayub,A,400;Marnus Labuschagne,T,300;Usman Khan,W,300;Riley Meredith,B,300;Kusal Perera,W,250;Maaz Sadaqat,T,250;Mohammad Ali,B,250;Irfan Khan Niazi,T,250;Akif Javed,B,250;Hunain Shah,B,200;Hassan Khan,A,200;Sharjeel Khan,T,200;Ottneil Baartman,B,200;Hammad Azam,A,200;Shayan Jahangir,T,200;Asif Mehmood,T,100;Rizwan Mehmood,A,100;Ahmed Hussain,B,100;Tayyab Arif,T,70;Saad Ali,T,50',
+IU:'Faheem Ashraf,A,400;Shadab Khan,A,300;Mark Chapman,T,300;Devon Conway,W,300;Mohammad Wasim Jr,B,250;Imad Wasim,A,250;Haider Ali,T,250;Richard Gleeson,B,250;Mohammad Hasnain,B,250;Salman Irshad,B,200;Andries Gous,W,200;Max Bryant,T,200;Shamar Joseph,B,200;Sameen Gul,B,200;Mehran Mumtaz,B,200;Sameer Minhas,T,100;Mir Hamza Sajjad,B,100;Dipendra Singh Airee,A,70',
+KK:'David Warner,T,400;Moeen Ali,A,300;Salman Ali Agha,A,300;Adam Zampa,B,300;Hasan Ali,B,250;Abbas Afridi,B,250;Khushdil Shah,A,250;Azam Khan,W,250;Mir Hamza,B,250;Johnson Charles,W,200;Muhammad Waseem,T,200;Ihsanullah,B,200;Saad Baig,W,200;Shahid Aziz,B,200;Hamza Sohail,T,200;Aqib Ilyas,A,100;Rizwanullah,B,70',
+LQ:'Shaheen Afridi,B,400;Fakhar Zaman,T,300;Haris Rauf,B,300;Sikandar Raza,A,300;Abdullah Shafique,T,250;Mustafizur Rahman,B,250;Usama Mir,B,250;Ubaid Shah,B,250;Gudakesh Motie,B,250;Asif Ali,T,200;Muhammad Naeem,T,200;Haseebullah Khan,W,200;Dasun Shanaka,A,200;Mohammad Farooq,B,200;Tayyab Tahir,T,200;Parvez Hossain Emon,T,100',
+PZ:'Babar Azam,T,400;Aaron Hardie,A,300;Sufiyan Muqeem,B,300;Kusal Mendis,W,300;Mohammad Haris,W,250;Michael Bracewell,A,250;Nahid Rana,B,250;Khurram Shahzad,B,250;Aamer Jamal,A,250;Abdul Samad,T,200;Ali Raza,B,200;Farhan Yousaf,T,200;James Vince,T,200;Abdul Subhan,B,200;Khalid Usman,A,200;Iftikhar Ahmed,A,100;Basit Ali,T,100;Kashif Ali,T,50',
+QG:'Abrar Ahmed,B,400;Usman Tariq,B,300;Rilee Rossouw,T,300;Tom Curran,A,300;Spencer Johnson,B,250;Hasan Nawaz,T,250;Jahandad Khan,A,250;Saud Shakeel,T,250;Ben McDermott,W,250;Shamyl Hussain,T,200;Faisal Akram,A,200;Arafat Minhas,A,200;Waseem Akram Jr,B,200;Sam Harper,W,200;Bevon Jacobs,T,200;Khan Zaib,T,100;Brett Hampton,A,100;Saqib Khan,B,100;Bismillah Khan,W,50',
+RP:'Naseem Shah,B,400;Mohammad Rizwan,W,300;Daryl Mitchell,A,300;Mohammad Amir,B,300;Jake Fraser-McGurk,T,250;Sam Billings,W,250;Rishad Hosain,A,250;Zaman Khan,B,250;Asif Afridi,B,250;Laurie Evans,T,200;Amad Butt,A,200;Kamran Ghulam,T,200;Yasir Khan,T,200;Mohammad Amir Khan,B,200;Abdullah Fazal,T,200;Shahzaib Khan,T,70',
+MS:'Steve Smith,T,400;Sahibzada Farhan,T,300;Mohammad Nawaz,A,300;Josh Philippe,W,300;Ashton Turner,T,250;Peter Siddle,B,250;Tabraiz Shamsi,B,250;Shan Masood,T,250;Salman Mirza,B,250;Ahmed Daniyal,B,200;Saad Masood,T,200;Momin Qamar,B,200;Delano Potgieter,A,200;Lachlan Shaw,A,200;Jahanzaib Sultan,T,200;Awais Zafar,B,100;Mohammad Shehzad,W,100;Arshad Iqbal,A,100;Nisar Khan,B,50'};
+const BUD=2000,cr=v=>v>=100?(v/100)+' Cr':v+' L',RN={W:'WK',T:'BAT',A:'AR',B:'BOWL'};
+const P={},SQ={};Object.keys(D).forEach(c=>{SQ[c]=D[c].split(';').map((s,i)=>{const[n,r,v]=s.split(',');return P[c+i]={id:c+i,t:c,n,r,v:+v}}).sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n))});
+const LIM={T:[4,6,'batters'],A:[1,3,'all-rounders'],B:[2,5,'bowlers']},g=r=>r=='W'?'T':r;
+const rc=d=>Object.keys(LIM).map(k=>{const n=d.p.filter(i=>g(P[i].r)==k).length;return `<span class="chip ${n>=LIM[k][0]?'ok':''}">${k=='T'?'BAT':k=='A'?'AR':'BOWL'} ${n} (${LIM[k][0]}-${LIM[k][1]})</span>`}).join('');
+const lg=c=>`<div class="lg" style="background:linear-gradient(160deg,${TM[c][1]} 60%,#000 230%)">${c}</div>`,sm=c=>`<div class="lg sm" style="background:${TM[c][1]}">${c}</div>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const av=(p,x='')=>`<div class="av" style="background:${TM[p.t][1]}">${ini(p.n)}${x}</div>`;
+const ua=(n,pic,s=40)=>pic?`<img src="${pic}" alt="" style="width:${s}px;height:${s}px;border-radius:50%;object-fit:cover;flex:none">`:`<div class="av" style="width:${s}px;height:${s}px;background:#84cc16;font-size:${s/3}px">${ini(n)}</div>`;
+const H=36e5,N=new Date();N.setHours(19,0,0,0);const T0=N.getTime();
+const MT=[{id:1,a:'LQ',b:'HK',s:T0-72*H},{id:2,a:'KK',b:'MS',s:T0-48*H},{id:3,a:'RP',b:'QG',s:T0-24*H},{id:4,a:'PZ',b:'IU',s:T0+24*H},{id:5,a:'LQ',b:'MS',s:T0+48*H},{id:6,a:'HK',b:'RP',s:T0+72*H},{id:7,a:'QG',b:'KK',s:T0+96*H}];
+const hash=s=>[...s+''].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const EM=['😂','❤️','👍','👎'];
+let S={u:null,teams:{},users:['psl_king','zalmi_fan','cricketlover'],tab:'home',mid:null,otp:null,step:0,ph:'',em:'',err:'',d:null,fav:null,rx:{},
+posts:[{id:1,u:'psl_king',f:'PSL King',fav:'KK',t:'LQ',x:'Qalandars bowling is great until Zalmi bat first 🔥',r:{'😂':8,'❤️':3,'👍':5}},{id:2,u:'zalmi_fan',f:'Zalmi Fan',fav:'PZ',t:'MS',x:'Steve Smith at 4 Cr? Bold budget, I respect it',r:{'😂':4,'👍':6}},{id:3,u:'cricketlover',f:'Cricket Lover',fav:'LQ',t:'KK',x:'Karachi fans after every powerplay 😅',r:{'😂':12,'👎':2}}]};
+try{const x=JSON.parse(localStorage.getItem('cex2')||'null');if(x){S.u=x.u;S.teams=x.teams||{};S.users=x.users||S.users;S.fav=x.fav||null;S.posts=x.posts||S.posts;S.rx=x.rx||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem('cex2',JSON.stringify({u:S.u,teams:S.teams,users:S.users,fav:S.fav,posts:S.posts,rx:S.rx}))}catch(e){}};
+const $=i=>document.getElementById(i),M=i=>MT.find(m=>m.id==i),done=m=>Date.now()>=m.s;
+const fmt=ms=>{const d=ms-Date.now(),h=Math.floor(d/H);return h>=24?Math.floor(h/24)+'d '+h%24+'h left':h+'h '+Math.floor(d%H/6e4)+'m left'};
+const mpts=(id,mid)=>hash(id+'m'+mid)%70,tpts=(t,mid,mo)=>t.p.reduce((s,i)=>s+mpts(i,mid)*(i==t.c?2:i==t.i&&i==mo?3:1),0);
+const keep=()=>{const y=scrollY;draw();scrollTo(0,y)};
+function go(t,m){S.tab=t;if(m)S.mid=m;S.err='';draw();scrollTo(0,0)}
+function draw(){const a=$('app');$('nav').innerHTML='';if(!S.u)return auth(a);
+ const k={build:'play',pre:'play',lb:'play'}[S.tab]||S.tab;
+ $('nav').innerHTML=[['home','🏠','Home'],['play','🏏','Play Fantasy'],['pan','💬','Banter'],['duel','⚔️','Duels'],['me','👤','Profile']].map(x=>`<button class="${k==x[0]?'on':''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('');
+ ({home,play,build,pre,lb,duel,prof,pan})[S.tab](a)}
+const brand=()=>`<div class="brand"><div class="ball">🏏</div><div class="bn">CRICKET<br>EXPERTS</div><span class="by">by HMIT</span></div>`;
+function auth(a){let h=brand()+`<div class="card">`;
+ if(S.step==0)h+=`<label class="m">Mobile number</label><input id="ph" type="tel" placeholder="03XX XXXXXXX" value="${esc(S.ph)}"><label class="m">Email</label><input id="em" type="email" placeholder="you@email.com" value="${esc(S.em)}"><div class="err">${S.err}</div><button class="btn" onclick="sendOtp()">Send OTP</button>`;
+ if(S.step==1)h+=`<p class="m">Enter the 6-digit code</p><div class="card" style="background:var(--y)">DEMO: your code is <b>${S.otp}</b></div><input id="otp" inputmode="numeric" maxlength="6" placeholder="······"><div class="err">${S.err}</div><button class="btn" onclick="chk()">Verify</button>`;
+ if(S.step==2)h+=`<label class="m">Your name</label><input id="fn" placeholder="e.g. Ali Khan"><label class="m">Choose a username (can't be changed later)</label><input id="un" placeholder="e.g. ali_zalmi" autocapitalize="off"><div class="err">${S.err}</div><button class="btn" onclick="reg()">Start playing</button>`;
+ a.innerHTML=h+'</div>'}
+function sendOtp(){const p=$('ph').value.trim(),e=$('em').value.trim();S.ph=p;S.em=e;if(p.replace(/\D/g,'').length<10)return S.err='Enter a valid mobile number',draw();if(!/^\S+@\S+\.\S+$/.test(e))return S.err='Enter a valid email',draw();S.otp=String(100000+Math.floor(Math.random()*9e5));S.step=1;S.err='';draw()}
+function chk(){if($('otp').value.trim()==S.otp){S.step=2;S.err=''}else S.err='Wrong code';draw()}
+function reg(){const f=$('fn').value.trim(),u=$('un').value.trim().toLowerCase();if(f.length<3)return S.err='Enter your name',draw();if(!/^[a-z0-9_]{4,15}$/.test(u))return S.err='Username: 4-15 letters, numbers or _',draw();if(S.users.includes(u))return S.err='Username already taken',draw();S.users.push(u);S.u={f,u,ph:S.ph,em:S.em};S.step=0;S.tab='home';save();draw()}
+const tm=c=>`<div style="width:40%">${lg(c)}<div style="font-weight:700;margin-top:4px">${TM[c][0]}</div></div>`;
+const favGrid=()=>`<div class="g8">${Object.keys(TM).map(c=>`<div class="fv ${S.fav==c?'on':''}" onclick="setFav('${c}')">${lg(c)}<div style="margin-top:4px">${TM[c][0].split(' ')[0]}</div></div>`).join('')}</div>`;
+function setFav(c){S.fav=c;save();keep()}
+function home(a){const nx=M(4);
+ a.innerHTML=brand()+`<div class="hero"><div style="font-weight:700">Welcome, ${esc(S.u.f.split(' ')[0])} ${S.fav?sm(S.fav):''}</div><h2 style="font-size:23px;margin:4px 0">Create your favourite team and play a match</h2><div class="pool"><span>🏆 Prize pool</span><span>Rs 20 Crore*</span></div><div style="font-size:11px;margin-top:6px">*Demo amount for testing</div></div>
+ <div class="card"><div class="row"><b>Next match</b><span class="tag">${fmt(nx.s)}</span></div><div class="vs">${tm(nx.a)}<b>VS</b>${tm(nx.b)}</div><button class="btn" onclick="go('build',4)">${S.teams[4]?'Edit team':'Create team'}</button></div>
+ <div class="card"><b>📜 Game rules (11)</b><ol class="rules"><li>Choose a <b>favourite team</b> before you play. Its badge shows next to your name.</li><li>Pick exactly <b>11 players</b> for a match.</li><li>Total budget is <b>Rs 20 Crore</b>.</li><li>Max <b>6 players</b> from one team.</li><li>Batters (wicket-keepers count as batters): <b>4 to 6</b>.</li><li>All-rounders: <b>1 to 3</b>.</li><li>Bowlers: <b>2 to 5</b>.</li><li><b>Captain</b> earns <b>2x</b> points. There is no vice-captain.</li><li><b>Impact Player</b>: pick one player (not the Captain). He scores normal points, but <b>3x</b> if he is Man of the Match.</li><li>Teams lock when the match starts.</li><li>Top 10 on the leaderboard win prizes.</li></ol></div>
+ <div class="card"><b>💰 Player prices</b><p class="m">Only one 4 Cr Marquee per team, then 3 Cr, 2.5 Cr, 2 Cr, 1 Cr, 70 L and 50 L players. You can't afford everyone, so choose wisely.</p></div>
+ <div class="card"><b>About the creator</b><p class="m">Cricket Experts is created by HMIT, a Namal University student, for PSL fans.</p></div>`}
+function play(a){a.innerHTML=`<h2>PSL matches</h2><div class="m">A few matches done, the rest to come</div>`+MT.map(m=>{const d=done(m),h=S.teams[m.id];return `<div class="card"><div class="row"><span class="tag ${d?'d':''}">${d?'Completed':fmt(m.s)}</span><span class="m">Match ${m.id}</span></div><div class="vs">${tm(m.a)}<b>VS</b>${tm(m.b)}</div><button class="btn ${d?'s':''}" onclick="go('${d?'lb':'build'}',${m.id})">${d?'View results':h?'Edit team':'Create team'}</button></div>`}).join('')}
+const used=d=>d.p.reduce((s,i)=>s+P[i].v,0);
+function build(a){const m=M(S.mid);if(done(m))return go('lb');
+ if(!S.fav)return a.innerHTML=`<h2>Choose your favourite team</h2><div class="m">You need a favourite team before you can play fantasy. Its badge will show next to your name.</div><div class="card">${favGrid()}</div>`;
+ const d=S.d&&S.d.m==m.id?S.d:(S.d={m:m.id,tab:m.a,...JSON.parse(JSON.stringify(S.teams[m.id]||{p:[],c:null,i:null}))});
+ const left=BUD-used(d),cnt=c=>d.p.filter(i=>P[i].t==c).length;
+ a.innerHTML=`<div class="bar"><div class="row"><b>${m.a} vs ${m.b}</b><span class="tag">${fmt(m.s)}</span></div><div class="row" style="margin:6px 0"><span><b>${d.p.length}</b>/11 players</span><span>Credits left <b style="color:${left<0?'var(--r)':'var(--dk)'}">${cr(left)}</b></span></div><div class="pb"><i style="width:${used(d)/BUD*100}%"></i></div><div class="tabs">${[m.a,m.b].map(c=>`<button class="${d.tab==c?'on':''}" onclick="S.d.tab='${c}';draw()">${c} (${cnt(c)})</button>`).join('')}</div><div>${rc(d)}</div><div class="m">Max 6 from one team · ${sm(S.fav)} Your favourite: ${TM[S.fav][0]}${[m.a,m.b].includes(S.fav)?' is playing!':''}</div></div>
+ ${SQ[d.tab].map(p=>{const on=d.p.includes(p.id);return `<div class="pl ${on?'on':''}" onclick="pick('${p.id}')">${av(p)}<span style="flex:1"><b>${p.n}</b><div class="m">${TM[p.t][0]} <span class="rl">${RN[p.r]}</span>${p.v==400?' <span class="rl" style="background:#facc15">MARQUEE</span>':''}</div></span><span class="pr">${cr(p.v)}</span><span style="font-size:22px;color:var(--dk)">${on?'✓':'+'}</span></div>`}).join('')}
+ <div class="fx"><div class="err" style="text-align:center">${S.err}</div><button class="btn" onclick="next()">Preview team ›</button></div>`}
+function pick(id){const d=S.d,p=P[id];S.err='';
+ if(d.p.includes(id)){d.p=d.p.filter(x=>x!=id);if(d.c==id)d.c=null;if(d.i==id)d.i=null}
+ else if(d.p.length>=11)S.err='You already have 11 players';
+ else if(d.p.filter(x=>P[x].t==p.t).length>=6)S.err='Max 6 players from one team';
+ else if(d.p.filter(x=>g(P[x].r)==g(p.r)).length>=LIM[g(p.r)][1])S.err='Max '+LIM[g(p.r)][1]+' '+LIM[g(p.r)][2];
+ else if(used(d)+p.v>BUD)S.err='Not enough credits left';
+ else d.p.push(id);keep()}
+function next(){const d=S.d,bad=Object.keys(LIM).find(k=>d.p.filter(i=>g(P[i].r)==k).length<LIM[k][0]);
+ if(d.p.length!=11)S.err='Pick exactly 11 players';else if(bad)S.err='Pick at least '+LIM[bad][0]+' '+LIM[bad][2];else return go('pre');draw()}
+function pre(a){const d=S.d;if(!d)return go('play');
+ const row=(r,l)=>{const ps=d.p.map(i=>P[i]).filter(p=>p.r==r);return ps.length?`<div class="gl">${l}</div><div class="gr">${ps.map(p=>`<div>${av(p,d.c==p.id?'<span class="cb c">C</span>':d.i==p.id?'<span class="cb i">IP</span>':'')}${p.n.split(' ').slice(-1)[0]}<br>${cr(p.v)}</div>`).join('')}</div>`:''};
+ a.innerHTML=`<div class="row"><button class="cv" onclick="go('build')">←</button><b>Your XI · ${cr(used(d))} of ${cr(BUD)}</b><span></span></div><div class="gd" style="margin-top:10px">${row('W','WICKET-KEEPER')+row('T','BATTERS')+row('A','ALL-ROUNDERS')+row('B','BOWLERS')}</div>
+ <h3 style="margin:14px 0 4px">Choose Captain & Impact Player</h3><div class="m">Captain = 2x points (yellow). Impact Player = normal points, 3x if Man of the Match (green).</div>
+ ${d.p.map(i=>P[i]).map(p=>`<div class="pl ${d.c==p.id?'cap':d.i==p.id?'imp':''}" style="cursor:default">${av(p)}<span style="flex:1"><b>${p.n}</b><div class="m">${p.t} · ${RN[p.r]} · ${cr(p.v)}</div></span><button class="cv ${d.c==p.id?'a':''}" onclick="cv('${p.id}','c')">C</button><button class="cv ${d.i==p.id?'b':''}" onclick="cv('${p.id}','i')">IP</button></div>`).join('')}
+ <div class="fx"><div class="err" style="text-align:center">${S.err}</div><button class="btn" onclick="fin()">Save team</button></div>`}
+function cv(id,k){const d=S.d;S.err='';if(k=='c'){if(d.i==id)S.err='The Impact Player cannot be Captain';else d.c=d.c==id?null:id}else{if(d.c==id)S.err='The Captain cannot be the Impact Player';else d.i=d.i==id?null:id}keep()}
+function fin(){const d=S.d;if(!d.c||!d.i){S.err='Choose a Captain and an Impact Player';return draw()}S.teams[d.m]={p:d.p,c:d.c,i:d.i};save();S.d=null;S.tab='play';draw()}
+const BOTS=['psl_king','zalmi_fan','cricketlover','babar_fc','shaheen_x','rizwan_01','fakhar_ff','naseem_p','iftikhar7','khan_ff'];
+function lb(a){const m=M(S.mid),B=[...SQ[m.a],...SQ[m.b]],mo=B.reduce((b,p)=>mpts(p.id,m.id)>mpts(b.id,m.id)?p:b),ids=B.map(p=>p.id);
+ const rows=BOTS.map(u=>{const h=hash(u+m.id),p=[...ids].sort((x,y)=>hash(x+h)-hash(y+h)).slice(0,11);return{u,f:u,fav:Object.keys(TM)[hash(u)%8],s:tpts({p,c:p[0],i:p[1]},m.id,mo.id)}});
+ const t=S.teams[m.id];if(t)rows.push({u:S.u.u,f:S.u.f,pic:S.u.pic,fav:S.fav,s:tpts(t,m.id,mo.id),me:1});rows.sort((a,b)=>b.s-a.s);
+ a.innerHTML=`<div class="row"><button class="cv" onclick="go('play')">←</button><b>${m.a} vs ${m.b}</b><span class="tag d">Completed</span></div><div class="hero"><h3>Leaderboard</h3><div>Top 10 win prizes · sample scores for testing</div><div class="pool"><span>⭐ Man of the Match</span><span>${mo.n}</span></div></div>`+rows.slice(0,10).map((x,i)=>`<div class="card row ${x.me?'me':''}" style="margin:6px 0"><b style="width:32px">${i<3?['🥇','🥈','🥉'][i]:'#'+(i+1)}</b><span style="flex:1;display:flex;align-items:center;gap:8px">${ua(x.f,x.pic,30)}@${x.u} ${sm(x.fav)}</span><b>${x.s}</b></div>`).join('')+(t?'':'<p class="m">You had no team in this match.</p>')}
+function react(id,e){const p=S.posts.find(x=>x.id==id),pv=S.rx[id];if(pv)p.r[pv]=Math.max(0,(p.r[pv]||0)-1);if(pv==e)delete S.rx[id];else{p.r[e]=(p.r[e]||0)+1;S.rx[id]=e}save();keep()}
+function post(){const x=$('px').value.trim(),t=$('pt').value;if(x.length<3)return;S.posts.unshift({id:Date.now(),u:S.u.u,f:S.u.f,fav:S.fav,t,x:x.slice(0,140),r:{}});save();draw()}
+function pan(a){const f=S.fav;let h=`<h2>💬 PSL Banter</h2><div class="m">Take a dig at a rival team and react to other fans.</div>`;
+ if(!f)return a.innerHTML=h+`<div class="card"><b>Choose your favourite team to start posting</b>${favGrid()}</div>`;
+ const form=[0,1,2,3,4].map(i=>hash(f+i)%3?'W':'L');
+ h+=`<div class="card" style="background:linear-gradient(135deg,${TM[f][1]},#111 200%);color:#fff"><div class="row">${lg(f)}<div style="flex:1;margin-left:12px"><h3>${TM[f][0]}</h3><div style="font-size:12px">Form (demo): ${form.map(x=>`<b style="color:${x=='W'?'#bef264':'#fca5a5'}">${x}</b>`).join(' ')}</div><div style="font-size:12px">Stars: ${SQ[f].slice(0,3).map(p=>p.n).join(', ')}</div></div></div></div>
+ <div class="card"><b>Post a roast</b><div class="m">Target a team, not a person. Keep it fun.</div><select id="pt">${Object.keys(TM).filter(c=>c!=f).map(c=>`<option value="${c}">${TM[c][0]}</option>`).join('')}</select><input id="px" maxlength="140" placeholder="Drop your banter..."><button class="btn" onclick="post()">Post</button></div>`;
+ a.innerHTML=h+S.posts.map(p=>`<div class="card"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px">${ua(p.f,p.u==S.u.u?S.u.pic:null,32)}<b>@${esc(p.u)}</b></div><p style="margin:8px 0;word-break:break-word">${esc(p.x)}</p></div><div style="text-align:center;width:118px"><div class="bd" style="background:#fde047">${sm(p.fav)}${TM[p.fav][0].split(' ')[0]}</div><div style="font-weight:900;line-height:1.1">▼</div><div class="bd" style="background:#84cc16;color:#fff">${sm(p.t)}${TM[p.t][0].split(' ')[0]}</div></div></div><div>${EM.map(e=>`<button class="rx ${S.rx[p.id]==e?'on':''}" onclick="react(${p.id},'${e}')">${e} ${p.r[e]||0}</button>`).join('')}</div></div>`).join('')}
+function duel(a){a.innerHTML=`<h2>PSL Duels</h2><div class="card" style="text-align:center"><div style="font-size:46px">⚔️</div><span class="tag">COMING SOON</span><h3 style="margin:8px 0">One on one. One match. One winner.</h3><p class="m">Challenge a friend or rival fan to a head-to-head duel on the same match. You both build a team, and whoever scores more points wins.</p></div><button class="btn s" disabled>Coming soon</button>`}
+function prof(a){const u=S.u;a.innerHTML=`<h2>Profile</h2><div class="card" style="text-align:center"><div style="display:flex;justify-content:center">${ua(u.f,u.pic,84)}</div><div style="margin:10px 0"><label class="btn s" style="display:inline-block;width:auto;padding:8px 14px;font-size:13px">Upload photo<input type="file" accept="image/*" hidden onchange="picFile(this)"></label></div><h3>${esc(u.f)} ${S.fav?sm(S.fav):''}</h3><div class="m">@${u.u} 🔒 username can't be changed</div><div class="m">${esc(u.ph)} · ${esc(u.em)}</div></div>
+ <div class="card"><b>Edit name</b><input id="en" value="${esc(u.f)}"><div class="err">${S.err}</div><button class="btn" onclick="rn()">Save name</button></div>
+ <div class="card"><b>Favourite team</b>${favGrid()}</div><div class="card m">Teams created: ${Object.keys(S.teams).length}</div><button class="btn s" onclick="S.u=null;save();draw()">Log out</button>`}
+function rn(){const n=$('en').value.trim();if(n.length<3)return S.err='Name is too short',draw();S.u.f=n;S.err='';save();draw()}
+function picFile(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.u.pic=c.toDataURL('image/jpeg',.8);save();draw()};im.src=r.result};r.readAsDataURL(f)}
+draw();
+</script></body></html>
